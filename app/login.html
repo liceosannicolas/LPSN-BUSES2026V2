@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ingreso — Transporte Escolar</title>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand link" href="../index.html">
+        <span class="brand-emoji">🚌</span>
+        <div>
+          <div class="brand-title">Transporte Escolar</div>
+          <div class="brand-sub">Ingreso Digitadores</div>
+        </div>
+      </a>
+    </div>
+    <div class="topbar-right toolbar">
+      <button class="iconbtn" id="btnHome" title="Inicio">🏠</button>
+      <button class="iconbtn" id="btnSpeak" title="Leer contenido">🗣️</button>
+      <button class="iconbtn" id="btnTheme" title="Tema">🌓</button>
+      <button class="iconbtn" id="btnContrast" title="Alto contraste">🌗</button>
+      <button class="iconbtn" id="btnAPlus" title="A+">A+</button>
+      <button class="iconbtn" id="btnAMinus" title="A−">A−</button>
+      <button class="iconbtn" id="btnLang" title="Idioma">🌐</button>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <section class="card glass">
+      <h1 class="h1">🔐 Ingreso Digitador</h1>
+      <p class="muted">Acceso restringido a correos institucionales autorizados.</p>
+
+      <form id="loginForm" class="form">
+        <label class="field">
+          <span>Correo</span>
+          <input type="email" id="email" autocomplete="username" placeholder="nombre@liceosannicolas.cl" required>
+        </label>
+
+        <label class="field">
+          <span>Clave</span>
+          <div class="row">
+            <input type="password" id="password" autocomplete="current-password" placeholder="Buses2026" required>
+            <button type="button" class="btn ghost" id="togglePass">👁️</button>
+          </div>
+        </label>
+
+        <button class="btn primary hoverlift" type="submit">✅ Ingresar</button>
+
+        <div id="loginMsg" class="msg" aria-live="polite"></div>
+      </form>
+
+      <div class="hr"></div>
+
+      <div class="grid cols-2">
+        <a class="card action hoverlift" href="../tools/importer.html">
+          <div class="card-emoji">🧰</div>
+          <div class="card-title">Importar base</div>
+          <div class="card-desc">Cargar Excel antes de asignar buses (recomendado).</div>
+        </a>
+
+        <a class="card action hoverlift" href="dashboard.html">
+          <div class="card-emoji">📋</div>
+          <div class="card-title">Ir al panel</div>
+          <div class="card-desc">Si ya iniciaste sesión en este navegador.</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/login.js"></script>
+</body>
+</html>

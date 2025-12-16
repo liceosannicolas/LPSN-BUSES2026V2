@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Importar Excel — Transporte Escolar</title>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand link" href="../index.html">
+        <span class="brand-emoji">🧰</span>
+        <div>
+          <div class="brand-title">Importador de Base</div>
+          <div class="brand-sub">Excel (XLSX) → Base local</div>
+        </div>
+      </a>
+    </div>
+    <div class="topbar-right toolbar">
+      <button class="iconbtn" id="btnHome" title="Inicio">🏠</button>
+      <button class="iconbtn" id="btnSpeak" title="Leer contenido">🗣️</button>
+      <button class="iconbtn" id="btnTheme" title="Tema">🌓</button>
+      <button class="iconbtn" id="btnContrast" title="Alto contraste">🌗</button>
+      <button class="iconbtn" id="btnAPlus" title="A+">A+</button>
+      <button class="iconbtn" id="btnAMinus" title="A−">A−</button>
+      <button class="iconbtn" id="btnLang" title="Idioma">🌐</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card glass">
+      <h1 class="h1">🧰 Importar Excel (XLSX)</h1>
+      <p class="lead">
+        Carga tu archivo de nómina. Selecciona la hoja y confirma el mapeo (RUT, nombre, domicilio, comuna).
+        La base queda guardada en este navegador.
+      </p>
+
+      <div class="grid cols-2">
+        <div class="card inner">
+          <label class="field">
+            <span>Archivo XLSX</span>
+            <input type="file" id="file" accept=".xlsx" />
+          </label>
+
+          <label class="field">
+            <span>Hoja a usar</span>
+            <select id="sheetSelect" disabled></select>
+            <div class="hint">Si tu archivo tiene una hoja <strong>formulario</strong>, suele contener domicilio/comuna.</div>
+          </label>
+
+          <div class="row">
+            <button class="btn primary" id="btnLoad" disabled>📥 Cargar hoja</button>
+            <button class="btn ghost" id="btnClearDb">🧹 Borrar base local</button>
+          </div>
+
+          <div id="msg" class="msg" aria-live="polite"></div>
+        </div>
+
+        <div class="card inner">
+          <h2 class="h2">🧩 Mapeo de campos</h2>
+          <div class="muted">Ajusta si tu archivo usa nombres distintos en columnas.</div>
+
+          <label class="field">
+            <span>Campo RUT/RUN estudiante</span>
+            <select id="rutField"></select>
+          </label>
+
+          <label class="field">
+            <span>Campo Nombre</span>
+            <select id="nameField"></select>
+          </label>
+
+          <label class="field">
+            <span>Campo Domicilio/Dirección</span>
+            <select id="addressField"></select>
+          </label>
+
+          <label class="field">
+            <span>Campo Comuna</span>
+            <select id="comunaField"></select>
+          </label>
+
+          <label class="field">
+            <span>Campo Curso/Nivel (opcional)</span>
+            <select id="courseField"></select>
+          </label>
+
+          <button class="btn success hoverlift" id="btnSave" disabled>✅ Guardar base</button>
+          <div class="hint">Se guardan los datos + mapeo en este navegador.</div>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <section class="card inner">
+        <h2 class="h2">👀 Vista previa</h2>
+        <div id="preview" class="tablewrap"></div>
+      </section>
+
+      <div class="hr"></div>
+
+      <div class="row">
+        <a class="btn ghost" href="../app/login.html">🔐 Ir a login</a>
+        <a class="btn ghost" href="../app/dashboard.html">📋 Ir al panel</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/importer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Transporte Escolar — Gestión</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/img/bus.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <meta name="theme-color" content="#0b1020">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-emoji">🚌</span>
+        <div>
+          <div class="brand-title">Transporte Escolar</div>
+          <div class="brand-sub">Asignación de buses por RUT · Export Excel · Cupos y lista de espera</div>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-right toolbar">
+      <button class="iconbtn" id="btnHome" title="Inicio">🏠</button>
+      <button class="iconbtn" id="btnSpeak" title="Leer contenido">🗣️</button>
+      <button class="iconbtn" id="btnTheme" title="Tema">🌓</button>
+      <button class="iconbtn" id="btnContrast" title="Alto contraste">🌗</button>
+      <button class="iconbtn" id="btnAPlus" title="A+">A+</button>
+      <button class="iconbtn" id="btnAMinus" title="A−">A−</button>
+      <button class="iconbtn" id="btnLang" title="Idioma">🌐</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero card glass">
+      <h1 class="h1">Panel de Gestión de Transporte Escolar</h1>
+      <p class="lead">
+        Carga una nómina desde Excel (XLSX), busca estudiantes por <strong>RUT</strong>, asigna un <strong>bus</strong> con
+        control de <strong>capacidad</strong> y genera una <strong>lista de espera</strong> automática cuando se llena.
+      </p>
+
+      <div class="grid cols-3">
+        <a class="card action hoverlift" href="tools/importer.html">
+          <div class="card-emoji">🧰</div>
+          <div class="card-title">Importar base (Excel)</div>
+          <div class="card-desc">Selecciona hoja, mapea columnas (RUT, nombre, domicilio) y guarda en el navegador.</div>
+        </a>
+
+        <a class="card action hoverlift" href="app/login.html">
+          <div class="card-emoji">🔐</div>
+          <div class="card-title">Ingresar (Digitador)</div>
+          <div class="card-desc">Accede con correo institucional y clave única <strong>Buses2026</strong>.</div>
+        </a>
+
+        <a class="card action hoverlift" href="app/dashboard.html">
+          <div class="card-emoji">📋</div>
+          <div class="card-title">Panel (Asignación)</div>
+          <div class="card-desc">Busca por RUT, asigna bus, revisa cupos y exporta Excel con asignaciones.</div>
+        </a>
+      </div>
+
+      <div class="notice">
+        <strong>Consejo:</strong> para trabajar en varios PCs, cada digitador debe importar la base en su navegador o
+        usar la opción de exportar/importar respaldo desde el panel.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="h2">¿Qué incluye V2?</h2>
+      <div class="bullets">
+        <div class="bullet">✅ Búsqueda por <strong>RUT</strong> y carga automática de datos del estudiante</div>
+        <div class="bullet">✅ Asignación por zona y sugerencia de bus disponible</div>
+        <div class="bullet">✅ Control de <strong>capacidad</strong> por bus + <strong>lista de espera</strong></div>
+        <div class="bullet">✅ Exportación a Excel con hojas: <em>Base_Actualizada</em>, <em>Asignaciones</em>, <em>En_espera</em></div>
+        <div class="bullet">✅ UI con tarjetas, micro-interacciones, tema, contraste y lector</div>
+      </div>
+    </section>
+
+    <footer class="footer small">
+      <div class="footer-inner">
+        <div class="footer-bar">
+          <div class="logo">
+            <img src="assets/img/neotech.svg" alt="Neotech EduLab" class="logo-img" onerror="this.style.display='none'">
+            <div><strong>© Neotech EduLab</strong> — Educación Inmersiva</div>
+            <small>🛠️ Prohibida su copia y/o reproducción</small>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/js/ui.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+    }
+  </script>
+</body>
+</html>
